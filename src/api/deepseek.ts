@@ -9,14 +9,14 @@ export async function translateText(
   onStream?: (text: string, isComplete: boolean) => void
 ): Promise<{ translatedText: string; targetLanguage: string }> {
   const settings = await getSettings()
-  
+
   console.log('[AI Translator] Settings loaded:', {
     thinkingMode: settings.thinkingMode,
     thinkingEffort: settings.thinkingEffort,
     streamMode: settings.streamMode,
     targetLang: settings.targetLanguage
   })
-  
+
   if (!settings.apiKey) {
     throw new Error('API key not configured. Please set it in extension settings.')
   }
@@ -32,7 +32,7 @@ Translate the input text into the target language.
 </task>
 
 <constraints>
-1. LANGUAGE DETECTION: First, detect the dominant language of the input text. 
+1. LANGUAGE DETECTION: First, detect the dominant language of the input text.
    - CJK characters (Chinese, Japanese, Korean) indicate those languages respectively. Do NOT treat CJK text as English, Russian, or any other non-CJK language.
    - Ignore isolated foreign words (like technical terms, brand names, or code) when determining the dominant language.
 2. TRANSLATION LOGIC:
@@ -100,7 +100,7 @@ Output: "Это тест"
   })
 
   if (!response.ok) {
-    const errorData = await response.json().catch(() => ({}))
+    const errorData = (await response.json().catch(() => ({}))) as any
     throw new Error(errorData.error?.message || `API error: ${response.status}`)
   }
 
@@ -125,13 +125,13 @@ Output: "Это тест"
             if (line.startsWith('data: ')) {
               const data = line.slice(6)
               if (data === '[DONE]') continue
-              
+
               try {
                 const json = JSON.parse(data)
-                
+
                 // Log full response
                 console.log('[AI Translator] Full API Response:', JSON.stringify(json, null, 2))
-                
+
                 // Handle reasoning content (thinking mode) - collect but don't show
                 const reasoningDelta = json.choices?.[0]?.delta?.reasoning_content
                 if (reasoningDelta) {
@@ -141,12 +141,12 @@ Output: "Это тест"
                     console.log('[AI Translator] Thinking started...')
                   }
                 }
-                
+
                 // Handle actual translation content
                 const contentDelta = json.choices?.[0]?.delta?.content
                 if (contentDelta) {
                   fullText += contentDelta
-                  
+
                   // Call stream callback immediately with accumulated text
                   if (onStream) {
                     onStream(fullText, false)
@@ -174,17 +174,17 @@ Output: "Это тест"
     }
 
     // Non-streaming response
-    const data = await response.json()
-    
+    const data = (await response.json()) as any
+
     // Log full response for debugging
     console.log('[AI Translator] Full API Response:', JSON.stringify(data, null, 2))
-    
+
     // Log reasoning content if present (thinking mode)
     const reasoningContent = data.choices?.[0]?.message?.reasoning_content
     if (reasoningContent) {
       console.log('[AI Translator] Reasoning:', reasoningContent.substring(0, 200))
     }
-    
+
     const translatedText = data.choices?.[0]?.message?.content?.trim() || ''
     console.log('[AI Translator] Translation completed:', translatedText)
 

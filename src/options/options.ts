@@ -16,10 +16,10 @@ const saveStatus = document.getElementById('save-status') as HTMLSpanElement
 
 // Apply translations to all elements with data-i18n attribute
 function applyTranslations(lang: LangCode) {
-  document.querySelectorAll('[data-i18n]').forEach(el => {
+  document.querySelectorAll('[data-i18n]').forEach((el: Element) => {
     const key = el.getAttribute('data-i18n')!
     const translation = t(key as any, lang)
-    
+
     if (el.tagName === 'INPUT') {
       ;(el as HTMLInputElement).placeholder = translation
     } else if (el.tagName === 'TITLE') {
@@ -30,10 +30,10 @@ function applyTranslations(lang: LangCode) {
       if (hasChildren && el.querySelector('a, span, strong, em')) {
         // Update only direct text nodes or specific spans
         const textNodes = Array.from(el.childNodes).filter(
-          node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim()
+          (node: any) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim()
         )
-        if (textNodes.length === 1) {
-          textNodes[0].textContent = ' ' + translation + ' '
+        if (textNodes.length === 1 && textNodes[0]) {
+          (textNodes[0] as any).textContent = ' ' + translation + ' '
         }
       } else {
         el.textContent = translation
@@ -65,7 +65,7 @@ async function loadSettings() {
     thinkingEffortSelect.value = settings.thinkingEffort
     streamModeCheckbox.checked = settings.streamMode
     thinkingEffortGroup.style.display = settings.thinkingMode ? 'block' : 'none'
-    
+
     // Apply translations with loaded interface language
     applyTranslations(settings.interfaceLang as LangCode)
   } catch (error) {
@@ -75,7 +75,7 @@ async function loadSettings() {
 }
 
 // Save settings on form submit
-form.addEventListener('submit', async (e) => {
+form.addEventListener('submit', async (e: Event) => {
   e.preventDefault()
 
   const settings: Settings = {
