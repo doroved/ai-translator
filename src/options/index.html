@@ -1,193 +1,336 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="pageTitle">AI Translator - Settings</title>
-  <link rel="stylesheet" href="./options.css">
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1 data-i18n="pageTitle">AI Translator Settings</h1>
-      <p data-i18n="pageSubtitle">Configure your translation preferences</p>
-    </header>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title data-i18n="pageTitle">AI Translator - Settings</title>
+        <link rel="stylesheet" href="./options.css" />
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1 data-i18n="pageTitle">AI Translator Settings</h1>
+                <p data-i18n="pageSubtitle">
+                    Configure your translation preferences
+                </p>
+            </header>
 
-    <form id="settings-form">
-      <div class="form-group">
-        <label for="api-key" data-i18n="apiKeyLabel">Deepseek API Key</label>
-        <input 
-          type="password" 
-          id="api-key" 
-          name="apiKey" 
-          placeholder="Enter your Deepseek API key"
-          required
-        >
-        <p class="help-text">
-          <span data-i18n="apiKeyHelp">Get your API key from</span> <a href="https://platform.deepseek.com/api_keys" target="_blank" data-i18n="apiKeyLink">Deepseek Platform</a>
-        </p>
-      </div>
+            <form id="settings-form">
+                <div class="form-group">
+                    <label for="api-key" data-i18n="apiKeyLabel"
+                        >Deepseek API Key</label
+                    >
+                    <input
+                        type="password"
+                        id="api-key"
+                        name="apiKey"
+                        placeholder="Enter your Deepseek API key"
+                        required
+                    />
+                    <p class="help-text">
+                        <span data-i18n="apiKeyHelp"
+                            >Get your API key from</span
+                        >
+                        <a
+                            href="https://platform.deepseek.com/api_keys"
+                            target="_blank"
+                            data-i18n="apiKeyLink"
+                            >Deepseek Platform</a
+                        >
+                    </p>
+                </div>
 
-      <div class="form-group">
-        <label for="model" data-i18n="modelLabel">Model</label>
-        <div class="select-wrapper">
-          <select id="model" name="model">
-            <option value="deepseek-v4-flash">deepseek-v4-flash</option>
-            <option value="deepseek-v4-pro">deepseek-v4-pro</option>
-          </select>
-          <svg class="select-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+                <div class="form-group">
+                    <label for="model" data-i18n="modelLabel">Model</label>
+                    <div class="select-wrapper">
+                        <select id="model" name="model">
+                            <option value="deepseek-v4-flash">
+                                deepseek-v4-flash
+                            </option>
+                            <option value="deepseek-v4-pro">
+                                deepseek-v4-pro
+                            </option>
+                        </select>
+                        <svg
+                            class="select-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="m7 15 5 5 5-5" />
+                            <path d="m7 9 5-5 5 5" />
+                        </svg>
+                    </div>
+                    <div class="pricing-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>v4-flash</th>
+                                    <th>v4-pro</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-i18n="pricingCacheHit">
+                                        1M Input (cache hit)
+                                    </td>
+                                    <td>$0.0028</td>
+                                    <td>$0.003625</td>
+                                </tr>
+                                <tr>
+                                    <td data-i18n="pricingCacheMiss">
+                                        1M Input (cache miss)
+                                    </td>
+                                    <td>$0.14</td>
+                                    <td>$0.435</td>
+                                </tr>
+                                <tr>
+                                    <td data-i18n="pricingOutput">1M Output</td>
+                                    <td>$0.28</td>
+                                    <td>$0.87</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="help-text" data-i18n="modelHelp">
+                        Select the model for translation.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label
+                        for="interface-language"
+                        data-i18n="interfaceLangLabel"
+                        >Interface Language</label
+                    >
+                    <div class="select-wrapper">
+                        <select id="interface-language" name="interfaceLang">
+                            <option value="ru">🇷🇺 Русский</option>
+                            <option value="en">🇬🇧 English</option>
+                            <option value="bg">🇧🇬 Български</option>
+                            <option value="de">🇩🇪 Deutsch</option>
+                            <option value="fr">🇫🇷 Français</option>
+                            <option value="es">🇪🇸 Español</option>
+                            <option value="it">🇮🇹 Italiano</option>
+                            <option value="tr">🇹🇷 Türkçe</option>
+                            <option value="pt">🇵🇹 Português</option>
+                            <option value="nl">🇳🇱 Nederlands</option>
+                            <option value="pl">🇵🇱 Polski</option>
+                            <option value="cs">🇨🇿 Čeština</option>
+                            <option value="uk">🇺🇦 Українська</option>
+                            <option value="sv">🇸🇪 Svenska</option>
+                            <option value="el">🇬🇷 Ελληνικά</option>
+                        </select>
+                        <svg
+                            class="select-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="m7 15 5 5 5-5" />
+                            <path d="m7 9 5-5 5 5" />
+                        </svg>
+                    </div>
+                    <p class="help-text" data-i18n="interfaceLangHelp">
+                        Select the extension interface language.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="target-language" data-i18n="targetLangLabel"
+                        >Target Language</label
+                    >
+                    <div class="select-wrapper">
+                        <select id="target-language" name="targetLanguage">
+                            <option value="ru">🇷🇺 Русский</option>
+                            <option value="en">🇬🇧 English</option>
+                            <option value="bg">🇧🇬 Български</option>
+                            <option value="de">🇩🇪 Deutsch</option>
+                            <option value="fr">🇫🇷 Français</option>
+                            <option value="es">🇪🇸 Español</option>
+                            <option value="it">🇮🇹 Italiano</option>
+                            <option value="tr">🇹🇷 Türkçe</option>
+                            <option value="pt">🇵🇹 Português</option>
+                            <option value="nl">🇳🇱 Nederlands</option>
+                            <option value="pl">🇵🇱 Polski</option>
+                            <option value="cs">🇨🇿 Čeština</option>
+                            <option value="uk">🇺🇦 Українська</option>
+                            <option value="sv">🇸🇪 Svenska</option>
+                            <option value="el">🇬🇷 Ελληνικά</option>
+                        </select>
+                        <svg
+                            class="select-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="m7 15 5 5 5-5" />
+                            <path d="m7 9 5-5 5 5" />
+                        </svg>
+                    </div>
+                    <p class="help-text" data-i18n="targetLangHelp">
+                        Select the language into which all selected text will be
+                        translated.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="fallback-language" data-i18n="fallbackLangLabel"
+                        >Fallback Language</label
+                    >
+                    <div class="select-wrapper">
+                        <select id="fallback-language" name="fallbackLanguage">
+                            <option value="ru">🇷🇺 Русский</option>
+                            <option value="en">🇬🇧 English</option>
+                            <option value="bg">🇧🇬 Български</option>
+                            <option value="de">🇩🇪 Deutsch</option>
+                            <option value="fr">🇫🇷 Français</option>
+                            <option value="es">🇪🇸 Español</option>
+                            <option value="it">🇮🇹 Italiano</option>
+                            <option value="tr">🇹🇷 Türkçe</option>
+                            <option value="pt">🇵🇹 Português</option>
+                            <option value="nl">🇳🇱 Nederlands</option>
+                            <option value="pl">🇵🇱 Polski</option>
+                            <option value="cs">🇨🇿 Čeština</option>
+                            <option value="uk">🇺🇦 Українська</option>
+                            <option value="sv">🇸🇪 Svenska</option>
+                            <option value="el">🇬🇷 Ελληνικά</option>
+                        </select>
+                        <svg
+                            class="select-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="m7 15 5 5 5-5" />
+                            <path d="m7 9 5-5 5 5" />
+                        </svg>
+                    </div>
+                    <p class="help-text" data-i18n="fallbackLangHelp">
+                        Select the language to translate to when the source text
+                        is already in the target language.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <div class="toggle-container">
+                        <div class="toggle-label">
+                            <label
+                                for="thinking-mode"
+                                data-i18n="thinkingModeLabel"
+                                >Thinking Mode</label
+                            >
+                            <p class="help-text" data-i18n="thinkingModeHelp">
+                                Enable chain-of-thought reasoning for better
+                                accuracy. Consumes more tokens.
+                            </p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input
+                                type="checkbox"
+                                id="thinking-mode"
+                                name="thinkingMode"
+                            />
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div
+                    class="form-group thinking-effort-group"
+                    style="display: none"
+                >
+                    <label for="thinking-effort" data-i18n="thinkingEffortLabel"
+                        >Thinking Effort</label
+                    >
+                    <div class="select-wrapper">
+                        <select id="thinking-effort" name="thinkingEffort">
+                            <option value="high">High</option>
+                            <option value="max">Max</option>
+                        </select>
+                        <svg
+                            class="select-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="m7 15 5 5 5-5" />
+                            <path d="m7 9 5-5 5 5" />
+                        </svg>
+                    </div>
+                    <p class="help-text" data-i18n="thinkingEffortHelp">
+                        Controls the depth of reasoning. 'Max' provides the most
+                        thorough analysis.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <div class="toggle-container">
+                        <div class="toggle-label">
+                            <label for="stream-mode" data-i18n="streamModeLabel"
+                                >Stream Response</label
+                            >
+                            <p class="help-text" data-i18n="streamModeHelp">
+                                Display translation in real-time as it's
+                                generated.
+                            </p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input
+                                type="checkbox"
+                                id="stream-mode"
+                                name="streamMode"
+                                checked
+                            />
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button
+                        type="submit"
+                        class="btn-primary"
+                        data-i18n="saveButton"
+                    >
+                        Save Settings
+                    </button>
+                    <span id="save-status" class="save-status"></span>
+                </div>
+            </form>
         </div>
-        <div class="pricing-table">
-          <table>
-            <thead>
-              <tr>
-                <th></th>
-                <th>v4-flash</th>
-                <th>v4-pro</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-i18n="pricingCacheHit">1M Input (cache hit)</td>
-                <td>$0.0028</td>
-                <td>$0.0145</td>
-              </tr>
-              <tr>
-                <td data-i18n="pricingCacheMiss">1M Input (cache miss)</td>
-                <td>$0.14</td>
-                <td>$1.74</td>
-              </tr>
-              <tr>
-                <td data-i18n="pricingOutput">1M Output</td>
-                <td>$0.28</td>
-                <td>$3.48</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="help-text" data-i18n="modelHelp">Select the model for translation.</p>
-      </div>
 
-      <div class="form-group">
-        <label for="interface-language" data-i18n="interfaceLangLabel">Interface Language</label>
-        <div class="select-wrapper">
-          <select id="interface-language" name="interfaceLang">
-            <option value="ru">🇷🇺 Русский</option>
-            <option value="en">🇬🇧 English</option>
-            <option value="bg">🇧🇬 Български</option>
-            <option value="de">🇩🇪 Deutsch</option>
-            <option value="fr">🇫🇷 Français</option>
-            <option value="es">🇪🇸 Español</option>
-            <option value="it">🇮🇹 Italiano</option>
-            <option value="tr">🇹🇷 Türkçe</option>
-            <option value="pt">🇵🇹 Português</option>
-            <option value="nl">🇳🇱 Nederlands</option>
-            <option value="pl">🇵🇱 Polski</option>
-            <option value="cs">🇨🇿 Čeština</option>
-            <option value="uk">🇺🇦 Українська</option>
-            <option value="sv">🇸🇪 Svenska</option>
-            <option value="el">🇬🇷 Ελληνικά</option>
-          </select>
-          <svg class="select-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
-        </div>
-        <p class="help-text" data-i18n="interfaceLangHelp">Select the extension interface language.</p>
-      </div>
-
-      <div class="form-group">
-        <label for="target-language" data-i18n="targetLangLabel">Target Language</label>
-        <div class="select-wrapper">
-          <select id="target-language" name="targetLanguage">
-            <option value="ru">🇷🇺 Русский</option>
-            <option value="en">🇬🇧 English</option>
-            <option value="bg">🇧🇬 Български</option>
-            <option value="de">🇩🇪 Deutsch</option>
-            <option value="fr">🇫🇷 Français</option>
-            <option value="es">🇪🇸 Español</option>
-            <option value="it">🇮🇹 Italiano</option>
-            <option value="tr">🇹🇷 Türkçe</option>
-            <option value="pt">🇵🇹 Português</option>
-            <option value="nl">🇳🇱 Nederlands</option>
-            <option value="pl">🇵🇱 Polski</option>
-            <option value="cs">🇨🇿 Čeština</option>
-            <option value="uk">🇺🇦 Українська</option>
-            <option value="sv">🇸🇪 Svenska</option>
-            <option value="el">🇬🇷 Ελληνικά</option>
-          </select>
-          <svg class="select-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
-        </div>
-        <p class="help-text" data-i18n="targetLangHelp">Select the language into which all selected text will be translated.</p>
-      </div>
-
-      <div class="form-group">
-        <label for="fallback-language" data-i18n="fallbackLangLabel">Fallback Language</label>
-        <div class="select-wrapper">
-          <select id="fallback-language" name="fallbackLanguage">
-            <option value="ru">🇷🇺 Русский</option>
-            <option value="en">🇬🇧 English</option>
-            <option value="bg">🇧🇬 Български</option>
-            <option value="de">🇩🇪 Deutsch</option>
-            <option value="fr">🇫🇷 Français</option>
-            <option value="es">🇪🇸 Español</option>
-            <option value="it">🇮🇹 Italiano</option>
-            <option value="tr">🇹🇷 Türkçe</option>
-            <option value="pt">🇵🇹 Português</option>
-            <option value="nl">🇳🇱 Nederlands</option>
-            <option value="pl">🇵🇱 Polski</option>
-            <option value="cs">🇨🇿 Čeština</option>
-            <option value="uk">🇺🇦 Українська</option>
-            <option value="sv">🇸🇪 Svenska</option>
-            <option value="el">🇬🇷 Ελληνικά</option>
-          </select>
-          <svg class="select-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
-        </div>
-        <p class="help-text" data-i18n="fallbackLangHelp">Select the language to translate to when the source text is already in the target language.</p>
-      </div>
-
-      <div class="form-group">
-        <div class="toggle-container">
-          <div class="toggle-label">
-            <label for="thinking-mode" data-i18n="thinkingModeLabel">Thinking Mode</label>
-            <p class="help-text" data-i18n="thinkingModeHelp">Enable chain-of-thought reasoning for better accuracy. Consumes more tokens.</p>
-          </div>
-          <label class="toggle-switch">
-            <input type="checkbox" id="thinking-mode" name="thinkingMode">
-            <span class="toggle-slider"></span>
-          </label>
-        </div>
-      </div>
-
-      <div class="form-group thinking-effort-group" style="display: none;">
-        <label for="thinking-effort" data-i18n="thinkingEffortLabel">Thinking Effort</label>
-        <div class="select-wrapper">
-          <select id="thinking-effort" name="thinkingEffort">
-            <option value="high">High</option>
-            <option value="max">Max</option>
-          </select>
-          <svg class="select-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
-        </div>
-        <p class="help-text" data-i18n="thinkingEffortHelp">Controls the depth of reasoning. 'Max' provides the most thorough analysis.</p>
-      </div>
-
-      <div class="form-group">
-        <div class="toggle-container">
-          <div class="toggle-label">
-            <label for="stream-mode" data-i18n="streamModeLabel">Stream Response</label>
-            <p class="help-text" data-i18n="streamModeHelp">Display translation in real-time as it's generated.</p>
-          </div>
-          <label class="toggle-switch">
-            <input type="checkbox" id="stream-mode" name="streamMode" checked>
-            <span class="toggle-slider"></span>
-          </label>
-        </div>
-      </div>
-
-      <div class="form-actions">
-        <button type="submit" class="btn-primary" data-i18n="saveButton">Save Settings</button>
-        <span id="save-status" class="save-status"></span>
-      </div>
-    </form>
-  </div>
-
-  <script type="module" src="./options.ts"></script>
-</body>
+        <script type="module" src="./options.ts"></script>
+    </body>
 </html>
